@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>سامانه رزرو مجموعه ورزشی مجیدیه</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#172536;font-family:Tahoma,Arial,sans-serif}
+header{background:#10243a;color:white;padding:22px 16px}header h1{font-size:20px;margin:0 0 7px}header p{margin:0;color:#c8d5e2;font-size:12px}
+nav{display:flex;gap:8px;padding:12px;background:white;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0001;overflow:auto}
+button,.tab{border:0;border-radius:10px;padding:11px 14px;background:#e7edf3;color:#18324b;font-weight:bold;cursor:pointer;white-space:nowrap}
+button.primary{background:#147d68;color:white}.tab.active{background:#10243a;color:white}
+main{max-width:900px;margin:18px auto;padding:0 12px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid #e1e8ef;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #14283b0a}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:0 0 10px;color:#23435e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-size:12px;color:#506276;margin:9px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd7e1;border-radius:9px;background:#fff;font:inherit;font-size:13px}
+textarea{min-height:75px;resize:vertical}.muted{font-size:12px;color:#6b7b8b;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f0f6f7;border-radius:12px;padding:13px}.stat b{display:block;font-size:22px;color:#147d68;margin-top:6px}
+.item{border:1px solid #e2e9ef;border-radius:10px;padding:12px;margin:8px 0}.item strong{display:block;margin-bottom:5px}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#fff2d6;color:#8b5a00;font-size:11px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.danger{background:#fae7e7;color:#9b2727}.success{background:#e1f5ed;color:#126b4d}
+footer{text-align:center;color:#758596;font-size:11px;padding:24px}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}header h1{font-size:18px}}
+</style></head>
+<body>
+<header><h1>سامانه هوشمند رزرو مجموعه ورزشی مجیدیه</h1><p>رزرو سانس · ثبت‌نام آکادمی · مدیریت مربیان · امور مالی</p></header>
+<nav>
+<button class="tab active" data-tab="user">پنل کاربران</button>
+<button class="tab" data-tab="admin">پنل مدیر</button>
+<button class="tab" data-tab="coach">پنل مربی</button>
+</nav>
+<main>
+<section id="user" class="panel active">
+<div class="card"><h2>رزرو سانس سالن</h2><div class="grid">
+<div><label>تاریخ</label><input id="bookDate" type="date"></div>
+<div><label>ساعت شروع</label><select id="bookTime"><option>09:00</option><option>10:30</option><option>12:00</option><option>13:30</option><option>15:00</option><option>16:30</option><option>18:00</option><option>19:30</option><option>21:00</option><option>22:30</option><option>00:00</option><option>01:30</option></select></div>
+<div><label>نام و نام خانوادگی</label><input id="bookName" placeholder="نام رزروکننده"></div>
+<div><label>شماره تماس</label><input id="bookPhone" inputmode="tel" placeholder="09..."></div>
+<div><label>مبلغ بیعانه (تومان)</label><input id="bookDeposit" type="number" placeholder="توسط مدیر اعلام می‌شود"></div>
+<div><label>تصویر رسید واریزی</label><input id="bookReceipt" type="file" accept="image/*"></div></div>
+<p class="muted">مدت هر سانس ۹۰ دقیقه است. رزرو پس از بررسی رسید توسط مدیر تأیید می‌شود. لغو و استرداد وجه طبق مقررات مجموعه امکان‌پذیر نیست.</p>
+<button class="primary" onclick="addBooking()">ثبت درخواست رزرو</button></div>
+<div class="card"><h2>ثبت‌نام در رشته‌های آکادمی</h2><div id="academyChoices" class="muted">رشته‌های فعال پس از تعریف توسط مدیریت در این قسمت نمایش داده می‌شوند.</div></div>
+<div class="card"><h2>فرم ثبت‌نام ورزشکار</h2><div class="grid">
+<div><label>نام</label><input id="firstName"></div><div><label>نام خانوادگی</label><input id="lastName"></div>
+<div><label>سال تولد</label><input id="birthYear" inputmode="numeric"></div><div><label>کد ملی</label><input id="nationalId" inputmode="numeric"></div>
+<div><label>شماره تماس</label><input id="phone" inputmode="tel"></div><div><label>شماره تماس اضطراری</label><input id="emergency" inputmode="tel"></div>
+<div><label>بیمه ورزشی</label><select id="insurance"><option>دارم</option><option>ندارم</option></select></div>
+<div><label>رشته موردنظر</label><select id="sport"><option>والیبال</option><option>فوتسال</option><option>اسکیت</option><option>سایر</option></select></div>
+<div><label>نشانی</label><input id="address"></div><div><label>تصویر رسید شهریه</label><input id="tuitionReceipt" type="file" accept="image/*"></div></div>
+<label>توضیحات تکمیلی</label><textarea id="notes"></textarea>
+<p class="muted">ثبت‌نام پس از بررسی و تأیید رسید توسط مدیر نهایی می‌شود.</p><button class="primary" onclick="addStudent()">ارسال درخواست ثبت‌نام</button></div>
+</section>
+<section id="admin" class="panel">
+<div class="card"><h2>داشبورد مدیریت</h2><div class="stats">
+<div class="stat">درخواست رزرو<b id="bookingCount">۰</b></div><div class="stat">ورزشکاران<b id="studentCount">۰</b></div><div class="stat">مربیان<b id="coachCount">۰</b></div>
+</div><p class="muted">مدیر اصلی به اطلاعات همه مخاطبان، مربیان، رزروها و گزارش‌های مالی دسترسی دارد.</p></div>
+<div class="card"><h2>مدیریت درخواست‌های رزرو</h2><div id="bookingList" class="muted">هنوز درخواستی ثبت نشده است.</div></div>
+<div class="card"><h2>مدیریت ثبت‌نام و رسید شهریه</h2><div id="studentList" class="muted">هنوز ثبت‌نامی ثبت نشده است.</div></div>
+<div class="card"><h2>تعریف رشته و کلاس</h2><div class="grid"><div><label>نام رشته</label><input id="classSport" placeholder="مثلاً والیبال"></div><div><label>نام مربی</label><input id="classCoach"></div><div><label>روزهای برگزاری</label><input id="classDays" placeholder="شنبه و دوشنبه"></div><div><label>ساعت</label><input id="classHours" placeholder="۱۷ تا ۱۸:۳۰"></div><div><label>شهریه (تومان)</label><input id="classFee" type="number"></div><div><label>ظرفیت</label><input id="classCapacity" type="number"></div></div><button class="primary" onclick="addClass()">افزودن رشته</button><div id="classList"></div></div>
+<div class="card"><h2>مدیریت مربیان و رزومه</h2><div class="grid"><div><label>نام و نام خانوادگی مربی</label><input id="coachName"></div><div><label>شماره تماس</label><input id="coachPhone"></div><div><label>رشته تخصصی</label><input id="coachSpecialty"></div><div><label>مدارک و درجات مربیگری</label><input id="coachCertificates"></div><div><label>سوابق کاری و رزومه</label><textarea id="coachResume"></textarea></div><div><label>مدارک تحصیلی و افتخارات</label><textarea id="coachEducation"></textarea></div></div><button class="primary" onclick="addCoach()">ثبت پرونده مربی</button><div id="coachList"></div></div>
+<div class="card"><h2>گزارش مالی</h2><div class="stats"><div class="stat">درآمد تأییدشده رزرو<b id="bookingIncome">۰</b></div><div class="stat">شهریه تأییدشده<b id="tuitionIncome">۰</b></div><div class="stat">جمع درآمد<b id="totalIncome">۰</b></div></div><p class="muted">مبالغ در این نمونه با تأیید مدیر محاسبه می‌شوند.</p></div>
+</section>
+<section id="coach" class="panel">
+<div class="card"><h2>پنل مربی</h2><p class="muted">نمونه نمایشی دسترسی محدود مربی: اطلاعات شاگردان و کلاس‌های منتسب به همان مربی. در نسخه آنلاین، ورود امن و تعیین سطح دسترسی برای هر مربی فعال می‌شود.</p><label>نام مربی</label><input id="coachFilter" placeholder="نام خود را وارد کنید" oninput="renderCoachPanel()"><div id="coachOwnData"></div></div>
+</section>
+</main><footer>نسخه نمایشی اولیه · اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</footer>
+<script>
+const get=k=>JSON.parse(localStorage.getItem('maj_'+k)||'[]'), put=(k,v)=>localStorage.setItem('maj_'+k,JSON.stringify(v));
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+function fileName(id){const e=document.getElementById(id);return e.files&&e.files[0]?e.files[0].name:''}
+function addBooking(){let b=get('bookings');b.push({name:bookName.value,phone:bookPhone.value,date:bookDate.value,time:bookTime.value,deposit:+bookDeposit.value||0,receipt:fileName('bookReceipt'),status:'در انتظار بررسی'});put('bookings',b);alert('درخواست رزرو ثبت شد.');render()}
+function addStudent(){if(!firstName.value||!lastName.value){alert('نام و نام خانوادگی را وارد کنید.');return}let s=get('students');s.push({first:firstName.value,last:lastName.value,year:birthYear.value,nid:nationalId.value,phone:phone.value,emergency:emergency.value,insurance:insurance.value,sport:sport.value,address:address.value,receipt:fileName('tuitionReceipt'),notes:notes.value,status:'در انتظار تأیید'});put('students',s);alert('درخواست ثبت‌نام ارسال شد.');render()}
+function addClass(){let a=get('classes');a.push({sport:classSport.value,coach:classCoach.value,days:classDays.value,hours:classHours.value,fee:+classFee.value||0,capacity:+classCapacity.value||0});put('classes',a);render()}
+function addCoach(){let a=get('coaches');a.push({name:coachName.value,phone:coachPhone.value,specialty:coachSpecialty.value,cert:coachCertificates.value,resume:coachResume.value,education:coachEducation.value});put('coaches',a);render()}
+function approve(type,i,yes){let a=get(type);a[i].status=yes?(type==='students'?'ثبت‌نام قطعی':'تأیید شد'):'رد شد';put(type,a);render()}
+function render(){let b=get('bookings'),s=get('students'),c=get('coaches'),cl=get('classes');
+bookingCount.textContent=fa(b.length);studentCount.textContent=fa(s.length);coachCount.textContent=fa(c.length);
+bookingList.innerHTML=b.map((x,i)=>`<div class="item"><strong>${x.name||'بدون نام'} · ${x.date||'بدون تاریخ'} · ${x.time}</strong><div class="muted">تماس: ${x.phone||'—'} | بیعانه: ${fa(x.deposit)} تومان | رسید: ${x.receipt||'ارسال نشده'}</div><span class="status">${x.status}</span><div class="actions"><button class="success" onclick="approve('bookings',${i},true)">تأیید</button><button class="danger" onclick="approve('bookings',${i},false)">رد</button></div></div>`).join('')||'هنوز درخواستی ثبت نشده است.';
+studentList.innerHTML=s.map((x,i)=>`<div class="item"><strong>${x.first} ${x.last} · ${x.sport}</strong><div class="muted">سال تولد: ${x.year||'—'} | کد ملی: ${x.nid||'—'} | تماس: ${x.phone||'—'} | اضطراری: ${x.emergency||'—'} | بیمه: ${x.insurance} | نشانی: ${x.address||'—'} | رسید: ${x.receipt||'ارسال نشده'}</div><span class="status">${x.status}</span><div class="actions"><button class="success" onclick="approve('students',${i},true)">تأیید ثبت‌نام</button><button class="danger" onclick="approve('students',${i},false)">رد رسید</button></div></div>`).join('')||'هنوز ثبت‌نامی ثبت نشده است.';
+coachList.innerHTML=c.map(x=>`<div class="item"><strong>${x.name} · ${x.specialty}</strong><div class="muted">تماس: ${x.phone}<br>مدارک: ${x.cert}<br>رزومه: ${x.resume}<br>تحصیلات و افتخارات: ${x.education}<br>تعداد شاگردان ثبت‌شده: ${fa(s.filter(y=>y.status==='ثبت‌نام قطعی'&&y.sport===x.specialty).length)}</div></div>`).join('')||'هنوز مربی ثبت نشده است.';
+classList.innerHTML=cl.map(x=>`<div class="item"><strong>${x.sport} · مربی: ${x.coach}</strong><div class="muted">${x.days} | ${x.hours} | شهریه: ${fa(x.fee)} تومان | ظرفیت: ${fa(x.capacity)}</div></div>`).join('');
+academyChoices.innerHTML=cl.map(x=>`<div class="item"><strong>${x.sport}</strong><div class="muted">مربی: ${x.coach} | ${x.days}، ${x.hours} | شهریه: ${fa(x.fee)} تومان</div></div>`).join('')||'رشته فعالی تعریف نشده است.';
+let bi=b.filter(x=>x.status==='تأیید شد').reduce((t,x)=>t+x.deposit,0),ti=s.filter(x=>x.status==='ثبت‌نام قطعی').reduce((t,x)=>t+(cl.find(y=>y.sport===x.sport)?.fee||0),0);
+bookingIncome.textContent=fa(bi);tuitionIncome.textContent=fa(ti);totalIncome.textContent=fa(bi+ti);renderCoachPanel()}
+function renderCoachPanel(){let n=(coachFilter.value||'').trim();let coach=get('coaches').find(x=>x.name===n);let students=get('students').filter(s=>s.status==='ثبت‌نام قطعی'&&coach&&get('classes').some(c=>c.coach===coach.name&&c.sport===s.sport));coachOwnData.innerHTML=coach?`<div class="item"><strong>${coach.name}</strong><div class="muted">${coach.specialty} · تعداد شاگردان قطعی: ${fa(students.length)}<br>${students.map(s=>s.first+' '+s.last).join('، ')||'شاگرد قطعی ثبت نشده است.'}</div></div>`:'برای مشاهده اطلاعات، نام مربی ثبت‌شده را دقیق وارد کنید.'}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');render()});
+render();
+</script></body></html>
